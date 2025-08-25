@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="bg-primary-90 text-grayscale-white">
+    <ion-buttons slot="start">
+      <img src="assets/caixa.png" alt="Logo Caixa" class="h-10 my-2 ml-4">
+    </ion-buttons>
+    <ion-title class="font-caixa text-heading-4">
+      Empréstimos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="bg-grayscale-10">
+  <div class="container-caixa section-spacing">
+    <!-- <div class="text-center">
+      <img src="assets/caixa-caixa-econmica-federal.png" alt="Caixa Econômica Federal" class="mx-auto mb-6 h-20">
+      
+      <h1 class="text-heading-1 font-bold text-primary-90 mb-4">Bem-vindo ao Sistema de Empréstimos</h1>
+      <p class="text-text-large text-grayscale-110 mb-12">Selecione uma opção para começar</p>
+    </div> -->
+
+    <div class="text-center">
+      <img src="assets/caixa-caixa-econmica-federal.png" alt="Caixa Econômica Federal" class="mx-auto mb-2 h-20">
+      
+      <h1 class="text-heading-2 font-bold text-primary-90 mb-4">Bem-vindo ao Sistema de Empréstimos</h1>
+      <p class="text-text-large text-grayscale-110 mb-12">Selecione uma opção para começar</p>
+    </div>
+    
+    <div class="max-w-md mx-auto grid grid-cols-1 gap-6">
+      <ion-button expand="block" color="primary" class="btn-primary w-full" routerLink="/simulacao">
+        <ion-icon name="calculator" slot="start"></ion-icon>
+        Nova Simulação
+      </ion-button>
+      
+      <ion-button expand="block" color="secondary" class="btn-secondary w-full" routerLink="/cadastro-produto">
+        <ion-icon name="add-circle" slot="start"></ion-icon>
+        Cadastrar Produto
+      </ion-button>
+      
+      <ion-button expand="block" fill="outline" class="btn-outline w-full" routerLink="/lista-produtos">
+        <ion-icon name="list" slot="start"></ion-icon>
+        Lista de Produtos
+      </ion-button>
+    </div>
+  </div>
+  
+  <div class="text-center py-8 mt-12 border-t border-grayscale-50">
+    <p class="text-text-small text-grayscale-90">Caixa Econômica Federal</p>
+    <small class="text-caption text-grayscale-70">© 2025 - Todos os direitos reservados</small>
+  </div>
+</ion-content>

@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar class="bg-primary-90">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="font-caixa text-heading-5 text-primary-90">Simulação de Empréstimo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="bg-grayscale-10" scrollY="true">
+  <div class="container-caixa section-spacing">
+    <div class="card-elevated">
+      <div class="text-center mb-8">
+        <h2 class="text-heading-3 font-bold text-primary-90">Simule seu empréstimo</h2>
+        <p class="text-text-large text-grayscale-110">Preencha os campos abaixo para obter as melhores condições.</p>
+      </div>
+
+      <form [formGroup]="simulacaoForm" (ngSubmit)="simular()" class="space-y-6">
+        <div>
+          <label for="produto" class="label">Produto de Empréstimo</label>
+          <select id="produto" formControlName="produtoId" class="input-field">
+            <option value="" disabled selected>Selecione um produto</option>
+            <option *ngFor="let produto of produtos" [value]="produto.id">
+              {{ produto.nome }} - {{ (produto.taxa * 100) | number:'1.2-2' }}% a.m.
+            </option>
+          </select>
+          <p *ngIf="simulacaoForm.get('produtoId')?.invalid && simulacaoForm.get('produtoId')?.touched" class="text-negative-70 text-text-small mt-2">
+            Selecione um produto
+          </p>
+        </div>
+
+        <div>
+          <label for="valorEmprestimo" class="label">Valor do Empréstimo (R$)</label>
+          <input id="valorEmprestimo" type="text" inputmode="numeric" placeholder="Ex: 10.000,00" 
+                 (input)="onValorEmprestimoChange($event)" (blur)="onValorEmprestimoBlur($event)" 
+                 [value]="valorEmprestimoFormatado" class="input-field">
+          <p *ngIf="simulacaoForm.get('valorEmprestimo')?.invalid && simulacaoForm.get('valorEmprestimo')?.touched" class="text-negative-70 text-text-small mt-2">
+            Valor deve ser maior que R$ 100,00
+          </p>
+        </div>
+
+        <div>
+          <label for="prazo" class="label">Prazo (meses)</label>
+          <input id="prazo" type="number" formControlName="numeroMeses" placeholder="Ex: 12" min="1" 
+                 [max]="produtoSelecionado?.prazo || 360" class="input-field">
+          <p *ngIf="simulacaoForm.get('numeroMeses')?.errors?.['required'] && simulacaoForm.get('numeroMeses')?.touched" class="text-negative-70 text-text-small mt-2">
+            Informe o prazo em meses
+          </p>
+          <p *ngIf="simulacaoForm.get('numeroMeses')?.errors?.['max']" class="text-negative-70 text-text-small mt-2">
+            Prazo máximo para este produto é de {{ produtoSelecionado?.prazo }} meses
+          </p>
+        </div>
+
+        <div class="pt-4">
+          <ion-button type="submit" expand="block" color="primary" [disabled]="loading" class="btn-primary w-full">
+            <ion-spinner *ngIf="loading" name="crescent" class="mr-2"></ion-spinner>
+            {{ loading ? 'Processando...' : 'Simular' }}
+          </ion-button>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="resultado" class="card-elevated mt-12">
+      <h3 class="text-heading-4 font-bold text-primary-90 mb-6 text-center">Resultado da Simulação</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <div class="card p-6 text-center">
+          <p class="text-text-standard text-grayscale-110 mb-2">Valor da Parcela</p>
+          <p class="text-display-3 font-bold text-primary-90">{{ formatarMoedaBR(resultado.valorParcela) }}</p>
+        </div>
+        <div class="card p-6 text-center">
+          <p class="text-text-standard text-grayscale-110 mb-2">Valor Total do Empréstimo</p>
+          <p class="text-display-3 font-bold text-primary-90">{{ formatarMoedaBR(resultado.valorTotal) }}</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr>
+              <th class="table-header">Mês</th>
+              <th class="table-header text-right">Parcela</th>
+              <th class="table-header text-right">Juros</th>
+              <th class="table-header text-right">Amortização</th>
+              <th class="table-header text-right">Saldo Devedor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let parcela of resultado.parcelas; let i = index" class="hover:bg-grayscale-30">
+              <td class="table-cell">{{ i + 1 }}</td>
+              <td class="table-cell text-right">{{ formatarMoedaBR(parcela.valorParcela) }}</td>
+              <td class="table-cell text-right">{{ formatarMoedaBR(parcela.juros) }}</td>
+              <td class="table-cell text-right">{{ formatarMoedaBR(parcela.amortizacao) }}</td>
+              <td class="table-cell text-right">{{ formatarMoedaBR(parcela.saldoDevedor) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="mt-6 text-center">
+        <ion-button expand="block" color="primary" (click)="gerarPdf()" class="btn-primary">
+          <ion-icon name="document" slot="start"></ion-icon>
+          Gerar PDF da Simulação
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <ion-loading [isOpen]="loading" message="Processando simulação..."></ion-loading>
+  <ion-alert [isOpen]="!!error" [header]="error?.header || 'Erro'" 
+             [message]="error?.message || 'Ocorreu um erro inesperado.'" 
+             [buttons]="['OK']" (didDismiss)="error = null"></ion-alert>
+</ion-content>

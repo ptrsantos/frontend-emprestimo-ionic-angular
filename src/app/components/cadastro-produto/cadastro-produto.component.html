@@ -1,0 +1,182 @@
+<ion-content class="bg-grayscale-10" scrollY="true">
+  <div class="container-caixa section-spacing">
+    <div class="card max-w-2xl mx-auto">
+  <div class="border-b border-grayscale-50 pb-6 mb-8">
+    <h2 class="text-3xl font-bold text-grayscale-130 mb-2">
+      {{ isEditMode ? 'Editar Produto de Empréstimo' : 'Cadastrar Produto de Empréstimo' }}
+    </h2>
+    <p class="text-sm text-primary-90 font-medium mb-4">CAIXA Econômica Federal</p>
+    <p class="text-lg text-grayscale-90">
+      {{ isEditMode ? 'Atualize as informações do produto financeiro' : 'Crie um novo produto financeiro para disponibilizar aos clientes' }}
+    </p>
+  </div>
+
+  <form [formGroup]="produtoForm" (ngSubmit)="onSubmit()" class="space-y-8">
+    <!-- Nome do Produto -->
+    <div class="space-y-2">
+      <label for="nome" class="form-label">
+        <span class="flex items-center">
+          <svg class="w-5 h-5 mr-2 text-primary-90" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+          </svg>
+          Nome do Produto *
+        </span>
+      </label>
+      <input
+        type="text"
+        id="nome"
+        formControlName="nome"
+        class="input-field"
+        placeholder="Ex: Empréstimo Pessoal CAIXA"
+      />
+      <div *ngIf="produtoForm.get('nome')?.invalid && produtoForm.get('nome')?.touched" 
+           class="text-negative-110 text-sm mt-1">
+        <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        Nome é obrigatório
+      </div>
+    </div>
+
+    <!-- Taxa de Juros -->
+    <div class="space-y-2">
+      <label for="taxaJurosAnual" class="form-label">
+        <span class="flex items-center">
+          <svg class="w-5 h-5 mr-2 text-primary-90" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+          </svg>
+          Taxa de Juros Mensal (%) *
+        </span>
+      </label>
+      <div class="relative">
+        <input
+          type="number"
+          id="taxaJurosAnual"
+          formControlName="taxaJurosAnual"
+          step="0.01"
+          min="0"
+          class="form-input pr-12"
+          placeholder="Ex: 12,50"
+        />
+        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+          <span class="text-grayscale-90 text-sm">% a.m.</span>
+        </div>
+      </div>
+      <div *ngIf="produtoForm.get('taxaJurosAnual')?.invalid && produtoForm.get('taxaJurosAnual')?.touched" 
+           class="text-negative-110 text-sm mt-1">
+        <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        Taxa de juros é obrigatória e deve ser maior que 0
+      </div>
+      <p class="text-xs text-grayscale-90 mt-1">
+        <svg class="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+        </svg>
+        Taxa nominal mensal que será aplicada ao empréstimo
+      </p>
+    </div>
+
+    <!-- Prazo Máximo -->
+    <div class="space-y-2">
+      <label for="prazoMaximo" class="form-label">
+        <span class="flex items-center">
+          <svg class="w-5 h-5 mr-2 text-primary-90" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+          </svg>
+          Prazo Máximo (meses) *
+        </span>
+      </label>
+      <div class="relative">
+        <input
+          type="number"
+          id="prazoMaximo"
+          formControlName="prazoMaximo"
+          min="1"
+          class="form-input pr-16"
+          placeholder="Ex: 60"
+        />
+        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+          <span class="text-grayscale-90 text-sm">meses</span>
+        </div>
+      </div>
+      <div *ngIf="produtoForm.get('prazoMaximo')?.invalid && produtoForm.get('prazoMaximo')?.touched" 
+           class="text-negative-110 text-sm mt-1">
+        <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        Prazo máximo é obrigatório e deve ser maior que 0
+      </div>
+      <p class="text-xs text-grayscale-90 mt-1">
+        <svg class="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+        </svg>
+        Período máximo para pagamento em meses
+      </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-grayscale-50">
+      <button
+        type="submit"
+        [disabled]="produtoForm.invalid || loading"
+        class="btn-primary flex-1 order-2 sm:order-1"
+        [class.opacity-50]="loading"
+      >
+        <span *ngIf="!loading" class="flex items-center justify-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path *ngIf="!isEditMode" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            <path *ngIf="isEditMode" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          {{ isEditMode ? 'Atualizar Produto' : 'Cadastrar Produto' }}
+        </span>
+        <span *ngIf="loading" class="flex items-center justify-center">
+          <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+          {{ isEditMode ? 'Atualizando...' : 'Cadastrando...' }}
+        </span>
+      </button>
+      
+      <button
+        type="button"
+        (click)="cancelar()"
+        class="btn-secondary flex-1 order-1 sm:order-2"
+      >
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        Cancelar
+      </button>
+    </div>
+  </form>
+
+  <!-- Information Card -->
+  <div class="mt-8 p-6 bg-gradient-to-r from-primary-90 to-primary-110 text-grayscale-white rounded-lg">
+    <h4 class="font-semibold mb-3 flex items-center">
+      <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+      </svg>
+      Informações Importantes
+    </h4>
+    <ul class="space-y-2 text-sm text-primary-30">
+      <li class="flex items-start">
+        <span class="text-secondary-70 mr-2">•</span>
+        <span>Todos os campos marcados com * são obrigatórios</span>
+      </li>
+      <li class="flex items-start">
+        <span class="text-secondary-70 mr-2">•</span>
+        <span>A taxa de juros deve ser informada em percentual mensal</span>
+      </li>
+      <li class="flex items-start">
+        <span class="text-secondary-70 mr-2">•</span>
+        <span>O prazo máximo determina o período limite para pagamento</span>
+      </li>
+      <li class="flex items-start">
+        <span class="text-secondary-70 mr-2">•</span>
+        <span>Após cadastrar, o produto estará disponível para simulação</span>
+      </li>
+    </ul>
+  </div>
+</div>
+  </div>
+</ion-content>

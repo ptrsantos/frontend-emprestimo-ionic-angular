@@ -1,0 +1,96 @@
+/* Estilos para a tabela de amortização */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+  
+  th {
+    background-color: var(--ion-color-primary);
+    color: white;
+    font-weight: 500;
+    text-align: left;
+    padding: 0.75rem;
+  }
+  
+  td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--ion-color-light);
+  }
+  
+  /* Estilos para linhas alternadas */
+  tr:nth-child(even) {
+    background-color: var(--ion-color-light);
+  }
+  
+  /* Ajustes para dispositivos móveis */
+  @media (max-width: 768px) {
+    .table-container {
+      font-size: 0.8rem;
+    }
+  
+    th, td {
+      padding: 0.5rem;
+    }
+  }
+  
+  /* Estilo para o card de resultado */
+  ion-card {
+    margin: 1rem 0;
+  }
+  
+  /* Espaçamento para os cards internos */
+  ion-col > ion-card {
+    margin: 0;
+    height: 100%;
+  }
+  
+  /* Estilo para os valores monetários */
+  .valor {
+    font-weight: 500;
+    color: var(--ion-color-primary);
+  }
+  
+  /* Ajustes para o formulário */
+  form {
+    margin-bottom: 2rem;
+  }
+  
+  /* Estilo para mensagens de validação */
+  ion-note[color="danger"] {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  
+  /* Ajustes para o botão de download */
+  ion-button[expand="block"] {
+    margin: 1rem 0;
+  }
+  
+  /* Estilo para o cabeçalho */
+  ion-header {
+    --background: var(--ion-color-primary);
+    --color: white;
+  }
+  
+  /* Ajustes para cards de resumo */
+  ion-card-header {
+    padding-bottom: 0.5rem;
+  }
+  
+  ion-card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  
+  ion-card-subtitle {
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+  }

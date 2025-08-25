@@ -1,0 +1,123 @@
+// Cores da Caixa Econômica Federal
+:root {
+  --caixa-blue: #003641;
+  --caixa-light-blue: #004b8d;
+  --caixa-yellow: #ffcc00;
+  --caixa-white: #ffffff;
+  --caixa-gray: #f5f5f5;
+}
+
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.logo {
+  max-width: 200px;
+  margin: 20px auto;
+  display: block;
+}
+
+.welcome-title {
+  color: var(--caixa-blue);
+  font-weight: bold;
+  margin: 20px 0 10px;
+  font-size: 1.5rem;
+}
+
+.welcome-subtitle {
+  color: var(--caixa-light-blue);
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.button-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.menu-button {
+  margin: 10px 0;
+  --border-radius: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+  font-weight: 500;
+  
+  ion-icon {
+    font-size: 1.5rem;
+  }
+}
+
+ion-button {
+  --background: var(--caixa-blue);
+  --background-activated: var(--caixa-light-blue);
+  --background-hover: var(--caixa-light-blue);
+  --border-radius: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+  font-weight: 500;
+  text-transform: none;
+  
+  ion-icon {
+    margin-right: 10px;
+  }
+}
+
+ion-button[color="secondary"] {
+  --background: var(--caixa-light-blue);
+  --background-activated: #003a6e;
+  --background-hover: #003a6e;
+}
+
+ion-button[color="tertiary"] {
+  --background: var(--caixa-yellow);
+  --color: #000000;
+  --background-activated: #e6b800;
+  --background-hover: #e6b800;
+}
+
+.footer {
+  margin-top: 40px;
+  color: var(--caixa-blue);
+  font-size: 0.9rem;
+  
+  p {
+    margin: 5px 0;
+    font-weight: 500;
+  }
+  
+  small {
+    opacity: 0.8;
+  }
+}
+
+// Estilo para o cabeçalho
+ion-toolbar {
+  --background: var(--caixa-blue);
+  --color: white;
+  
+  ion-title {
+    font-weight: 500;
+  }
+}
+
+// Ajustes para modo escuro
+@media (prefers-color-scheme: dark) {
+  .welcome-container {
+    --background: #121212;
+  }
+  
+  .welcome-title {
+    color: var(--caixa-yellow);
+  }
+  
+  .welcome-subtitle {
+    color: #a0c4ff;
+  }
+}

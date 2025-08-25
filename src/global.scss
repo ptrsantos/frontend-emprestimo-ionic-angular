@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Importar fontes do Google Fonts como fallback */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Camada base - Reset e configurações globais */
+@layer base {
+  html {
+    font-family: 'CAIXA Std', 'Inter', 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  body {
+    @apply bg-grayscale-10 text-grayscale-130 font-caixa;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  /* === BOTÕES OFICIAIS CAIXA === */
+  
+  /* Botão Primário */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 
+           bg-primary-90 hover:bg-primary-110 active:bg-primary-130
+           text-grayscale-white font-medium text-base
+           rounded-lg shadow-elevation-2 hover:shadow-elevation-3
+           transition-all duration-200 ease-in-out
+           border-2 border-primary-90 hover:border-primary-110
+           focus:outline-none focus:ring-2 focus:ring-primary-50 focus:ring-offset-2;
+  }
+  
+  /* Botão Secundário */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-secondary-90 hover:bg-secondary-110 active:bg-secondary-130
+           text-grayscale-white font-medium text-base
+           rounded-lg shadow-elevation-2 hover:shadow-elevation-3
+           transition-all duration-200 ease-in-out
+           border-2 border-secondary-90 hover:border-secondary-110
+           focus:outline-none focus:ring-2 focus:ring-secondary-50 focus:ring-offset-2;
+  }
+  
+  /* Botão Outline */
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-transparent hover:bg-primary-10 active:bg-primary-30
+           text-primary-90 hover:text-primary-110 font-medium text-base
+           rounded-lg shadow-elevation-1 hover:shadow-elevation-2
+           transition-all duration-200 ease-in-out
+           border-2 border-primary-90 hover:border-primary-110
+           focus:outline-none focus:ring-2 focus:ring-primary-50 focus:ring-offset-2;
+  }
+  
+  /* Botão Ghost */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2
+           bg-transparent hover:bg-grayscale-30 active:bg-grayscale-50
+           text-primary-90 hover:text-primary-110 font-medium text-base
+           rounded-md transition-all duration-200 ease-in-out
+           focus:outline-none focus:ring-2 focus:ring-primary-50 focus:ring-offset-2;
+  }
+  
+  /* === CARDS E CONTAINERS === */
+  
+  .card {
+    @apply bg-grayscale-white rounded-lg shadow-elevation-2 border border-grayscale-50
+           p-6 transition-all duration-200 ease-in-out;
+  }
+  
+  .card-hover {
+    @apply card hover:shadow-elevation-4 hover:border-grayscale-70;
+  }
+  
+  .card-elevated {
+    @apply bg-grayscale-white rounded-lg shadow-elevation-4 border border-grayscale-50 p-6;
+  }
+  
+  /* === FORMULÁRIOS === */
+  
+  .input-field {
+    @apply w-full px-4 py-3 text-base text-grayscale-130
+           bg-grayscale-white border-2 border-grayscale-70
+           rounded-lg shadow-elevation-1
+           focus:border-primary-90 focus:ring-2 focus:ring-primary-30 focus:outline-none
+           transition-all duration-200 ease-in-out;
+  }
+  
+  .input-error {
+    @apply input-field border-negative-70 focus:border-negative-90 focus:ring-negative-30;
+  }
+  
+  .input-success {
+    @apply input-field border-positive-70 focus:border-positive-90 focus:ring-positive-30;
+  }
+  
+  .label {
+    @apply text-base font-medium text-grayscale-130 mb-2 block;
+  }
+  
+  /* === ALERTAS E FEEDBACK === */
+  
+  .alert-positive {
+    @apply bg-positive-10 border border-positive-70 text-positive-130 
+           px-4 py-3 rounded-lg shadow-elevation-1;
+  }
+  
+  .alert-attention {
+    @apply bg-attention-10 border border-attention-70 text-attention-130 
+           px-4 py-3 rounded-lg shadow-elevation-1;
+  }
+  
+  .alert-negative {
+    @apply bg-negative-10 border border-negative-70 text-negative-130 
+           px-4 py-3 rounded-lg shadow-elevation-1;
+  }
+  
+  .alert-informative {
+    @apply bg-informative-10 border border-informative-70 text-informative-130 
+           px-4 py-3 rounded-lg shadow-elevation-1;
+  }
+  
+  /* === NAVEGAÇÃO === */
+  
+  .nav-item {
+    @apply text-base font-medium text-grayscale-white 
+           hover:text-secondary-70 hover:bg-primary-70 
+           px-4 py-2 rounded-md transition-all duration-200 ease-in-out;
+  }
+  
+  .nav-item-active {
+    @apply nav-item text-secondary-70 bg-primary-70 border-b-2 border-secondary-70;
+  }
+  
+  /* === TABELAS === */
+  
+  .table-header {
+    @apply bg-grayscale-30 text-grayscale-130 font-semibold text-sm 
+           px-4 py-3 border-b border-grayscale-70;
+  }
+  
+  .table-cell {
+    @apply text-grayscale-110 text-base px-4 py-3 border-b border-grayscale-50;
+  }
+  
+  /* === UTILITÁRIOS === */
+  
+  .divider {
+    @apply w-full h-px bg-grayscale-50;
+  }
+  
+  .container-caixa {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-spacing {
+    @apply py-12 lg:py-16;
+  }
+}
+
+@layer utilities {
+  /* Espaçamentos responsivos baseados no grid CAIXA */
+  .spacing-xs { @apply p-1; }
+  .spacing-sm { @apply p-2; }
+  .spacing-md { @apply p-4; }
+  .spacing-lg { @apply p-6; }
+  .spacing-xl { @apply p-8; }
+  
+  /* Elevações para diferentes contextos */
+  .elevation-1 { @apply shadow-elevation-1; }
+  .elevation-2 { @apply shadow-elevation-2; }
+  .elevation-3 { @apply shadow-elevation-3; }
+  .elevation-4 { @apply shadow-elevation-4; }
+  .elevation-5 { @apply shadow-elevation-5; }
+  .elevation-6 { @apply shadow-elevation-6; }
+  
+  /* Estados de interação */
+  .interactive {
+    @apply transition-all duration-200 ease-in-out cursor-pointer;
+  }
+  
+  .interactive:hover {
+    @apply transform translate-y-px shadow-elevation-3;
+  }
+}
+
+/* Scrollbar personalizado para melhor UX */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-grayscale-30;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-grayscale-70 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-grayscale-90;
+}
+
+/* Animações suaves para carregamento */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsividade para touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline,
+  .btn-ghost {
+    @apply min-h-12; /* 48px - tamanho mínimo para touch */
+  }
+  
+  .input-field {
+    @apply min-h-12 text-base; /* Evita zoom no iOS */
+  }
+}
+
+/* === CORES ADICIONAIS PARA NOTIFICAÇÕES === */
+@layer utilities {
+  /* Warning Colors */
+  .text-warning-90 { color: #d97706; }
+  .text-warning-110 { color: #92400e; }
+  .text-warning-130 { color: #78350f; }
+  .bg-warning-10 { background-color: #fef3c7; }
+  .border-warning-90 { border-color: #d97706; }
+  
+  /* Info Colors */
+  .text-info-90 { color: #2563eb; }
+  .text-info-110 { color: #1d4ed8; }
+  .text-info-130 { color: #1e40af; }
+  .bg-info-10 { background-color: #dbeafe; }
+  .border-info-90 { border-color: #2563eb; }
+}
+
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Estilos para garantir rolagem em todas as telas */
+html, body {
+  height: 100%;
+  overflow-y: auto !important;
+}
+
+ion-content {
+  --overflow: auto;
+}
+
+.scroll-content {
+  overflow-y: auto !important;
+}
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
